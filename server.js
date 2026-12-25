@@ -28,7 +28,7 @@ if (!count) {
   const username = process.env.ADMIN_USER || "admin";
   const password = process.env.ADMIN_PASSWORD || "ChangeMe123!";
   db.prepare("INSERT INTO users(username,password_hash) VALUES(?,?)").run(username, bcrypt.hashSync(password,10));
-  console.log(`Initial login created: ${username} / ${password}`);
+  console.log(`Initial login created for user: ${username}`);
 }
 const auth = (req,res,next) => {
   const token = (req.headers.authorization||"").replace(/^Bearer\s+/,"");
